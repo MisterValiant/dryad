@@ -8,18 +8,10 @@ A lightweight, responsive botanical to-do web app. The main app is contained in 
 2. In repository Settings → Pages, select Deploy from a branch, `main`, `/ (root)`, then Save.
 3. Open the published HTTPS URL. If supported, install using your browser’s install or Add to Home Screen option. Like Chronos and Hermes, Dryad uses a single HTML application, manifest and icons without a service worker. A fresh offline launch is not guaranteed; local task storage and pending sync remain available when the app is loaded.
 
-## Firebase
+## Firebase (existing backend)
 
-Dryad uses the existing Chronos Firebase project, but stores data in `dryadTodos/{uid}`. It does not write to Chronos's `dashboards` collection. In Firebase Authentication, add the actual Pages hostname to Authorized domains if not present (for the standard Pages URL this is `mistervaliant.github.io`). Ensure Google sign-in is enabled.
+Dryad uses the same Firebase configuration, Google sign-in and `dashboards/{uid}` document as Chronos and Hermes. No new collection, rule, or document fields are needed. Dryad uses namespaced entries within the existing `todos` array; the native hidden flag keeps them out of Chronos's active/completed lists, but they remain visible in Chronos's Hidden view. Dryad stores its own hidden state in a short notes prefix. Notes are limited to 4995 characters, and the existing 400-task limit is shared with Chronos.
 
-Add this match **inside the existing Firestore `match /databases/{database}/documents` block**, preserving other rules and any existing access restrictions. Review the complete rules for broader grants and test before publishing.
+Transactions preserve unrelated dashboard records. Chronos currently saves its entire cached document, so avoid simultaneous editing and reload Chronos after Dryad changes to reduce the risk of stale overwrites. No changes to Chronos or Hermes are included. Pending local Dryad operations and locally cached tasks are retained across the frontend migration. Any tasks previously synced only to the old collection on another device are not retrieved automatically.
 
-```
-match /dryadTodos/{uid} {
-  allow read, write: if request.auth != null && request.auth.uid == uid;
-}
-```
-
-Never add admin credentials or service-account keys to this public repository. Firebase web configuration is client-side configuration; enforce access through Firebase rules.
-
-Guest tasks and older archives are device-local. Signed-in tasks sync after configuration. Live auth, cross-device sync and installability should be verified on the deployed site.
+Use the existing authorised Google account. If Firebase denies access, export a backup and check account access; do not loosen existing security rules. Guest tasks and archives are device-local. Live synchronization must be verified on the hosted site.
