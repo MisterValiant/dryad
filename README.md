@@ -1,12 +1,12 @@
 # Dryad
 
-A lightweight, responsive botanical to-do PWA. The main app is contained in `index.html`.
+A lightweight, responsive botanical to-do web app. The main app is contained in `index.html`.
 
 ## Deploy on GitHub Pages
 
 1. Upload the files in this folder to the root of the `main` branch.
 2. In repository Settings → Pages, select Deploy from a branch, `main`, `/ (root)`, then Save.
-3. Open the published HTTPS URL. Install using your browser’s install or Add to Home Screen option. The service worker caches the app shell after the first successful visit.
+3. Open the published HTTPS URL. If supported, install using your browser’s install or Add to Home Screen option. Like Chronos and Hermes, Dryad uses a single HTML application, manifest and icons without a service worker. A fresh offline launch is not guaranteed; local task storage and pending sync remain available when the app is loaded.
 
 ## Firebase
 
